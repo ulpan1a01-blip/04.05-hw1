@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gumroad Interactive Clone</title>
+    <style>
+        :root {
+            --pink: #ff90e8;
+            --black: #000000;
+            --bg: #f4f4f4;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            overflow: hidden; 
+        }
+
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: white;
+            border-bottom: 3px solid var(--black);
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo { font-size: 32px; font-weight: 900; letter-spacing: -1.5px; }
+
+        .btn-start {
+            background: var(--black);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 80vh;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 { font-size: 85px; margin: 0; font-weight: 900; }
+        p { font-size: 20px; max-width: 550px; line-height: 1.4; margin: 25px 0; }
+
+        .search-container {
+            display: flex;
+            gap: 10px;
+            background: white;
+            padding: 5px;
+            border: 3px solid var(--black);
+            border-radius: 12px;
+            box-shadow: 6px 6px 0px var(--black);
+        }
+
+        input { border: none; outline: none; padding: 15px; width: 300px; font-size: 18px; }
+
+
+        .coin {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background-color: var(--pink);
+            border: 3px solid var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            font-weight: 900;
+            box-shadow: 6px 12px 0px var(--black);
+            pointer-events: none; 
+            transition: transform 0.1s ease-out; 
+            z-index: 1;
+        }
+
+
+        #coin1 { top: 15%; left: 10%; transform: rotate(-15deg); }
+        #coin2 { top: 10%; right: 15%; transform: rotate(20deg); }
+        #coin3 { bottom: 20%; left: 15%; transform: rotate(10deg); }
+        #coin4 { bottom: 15%; right: 10%; transform: rotate(-25deg); }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">gumroad</div>
+        <a href="#" class="btn-start">Start selling</a>
+    </nav>
+
+    <div class="hero" id="hero-section">
+        <div class="coin" id="coin1">G</div>
+        <div class="coin" id="coin2">G</div>
+        <div class="coin" id="coin3">G</div>
+        <div class="coin" id="coin4">G</div>
+
+        <div style="z-index: 5;">
+            <h1>Go from 0 to $1</h1>
+            <p>Anyone can earn their first dollar online. Just start with what you know, see what sticks, and get paid. It's that easy.</p>
+            
+            <div style="display: flex; justify-content: center; gap: 20px;">
+                <a href="#" class="btn-start" style="border-radius: 8px; padding: 18px 35px;">Start selling</a>
+                <div class="search-container">
+                    <input type="text" placeholder="Search marketplace ...">
+                    <button style="background:none; border:none; cursor:pointer; font-size: 20px;">🔍</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+const coins = document.querySelectorAll('.coin');
+        
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+
+            coins.forEach((coin, index) => {
+
+                const speed = (index + 1) * 15; 
+                
+
+                const moveX = (x - window.innerWidth / 2) / speed;
+                const moveY = (y - window.innerHeight / 2) / speed;
+
+
+                let rotation = 0;
+                if(index === 0) rotation = -15;
+                if(index === 1) rotation = 20;
+                if(index === 2) rotation = 10;
+                if(index === 3) rotation = -25;
+
+
+                coin.style.transform = `translate(${moveX}px, ${moveY}px) rotate(${rotation}deg)`;
+            });
+        });
+
+
+        document.querySelector('button').onclick = () => {
+            const query = document.querySelector('input').value;
+            if(query) {
+                console.log(`API Call: searching for "${query}"...`);
+                alert(`API status: 200 OK\nSearching for: ${query}`);
+            }
+        };
+    </script>
+</body>
+</html>
